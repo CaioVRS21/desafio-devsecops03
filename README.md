@@ -1,4 +1,5 @@
 # Projeto Final de Observabilidade — Missão Chapéu Preto vs. Chapéu Azul
+#Comentário para o commit inicial após git clone e alteração na origin
 
 **Nota máxima:** `10,0` pontos (em todas as 3 trilhas) | **Documentação centralizada:** [`docs/`](docs/)
 
