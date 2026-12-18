@@ -2,7 +2,7 @@
 
 ## Identificação
 # Relatório de entrega do projeto final Caio Veras
-- **Nome completo:** <<PREENCHA_AQUI>>
+- **Nome completo:** 'Caio Augusto Barbosa Veras'
 - **Trilha escolhida (marque com `x`):** `[X]` Trilha 1 (Offline)  |  `[ ]` Trilha 2 (Docker Local)  |  `[ ]` Trilha 3 (Docker + CI)
 - **Link da execução verde no GitHub Actions** *(preencher apenas na Trilha 3; nas Trilhas 1 e 2, mantenha `N/A`)*: N/A
 
