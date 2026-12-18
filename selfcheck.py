@@ -211,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
         lines.append(f"[{tag}] {label}: {detail}")
 
     summary_text = "\n".join(lines) + "\n"
-    (ROOT / "resumo_entrega.txt").write_text(summary_text, encoding="utf-8", newline="\n")
+    with (ROOT / "resumo_entrega.txt").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(summary_text)
     print(summary_text)
     return 0 if all_ok else 1
 

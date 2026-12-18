@@ -132,7 +132,8 @@ def main() -> int:
     dossier_path = DIST_DIR / "dossie_compliance.json"
     manifest_path = DIST_DIR / "MANIFEST.sha256"
 
-    dossier_path.write_text(json.dumps(dossier, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    with dossier_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(dossier, indent=2, ensure_ascii=False) + "\n"),
 
     targets = [
         dossier_path,
@@ -146,7 +147,8 @@ def main() -> int:
             rel_posix = item.relative_to(ROOT).as_posix()
             manifest_lines.append(f"{sha256_file(item)}  {rel_posix}")
 
-    manifest_path.write_text("\n".join(manifest_lines) + "\n", encoding="utf-8", newline="\n")
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(manifest_lines) + "\n")
 
     print(f"OK [gerar_dossie]: modo={modo_coleta} | R1={r1_ok} R2={r2_ok} R3={r3_ok}")
     print(f"  - Dossie gerado: {dossier_path.relative_to(ROOT).as_posix()}")
