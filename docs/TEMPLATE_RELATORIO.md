@@ -27,15 +27,23 @@
 ## 2. Rodada 2 — O Pulo do Portão (Tracing Distribuído & Alerta Imediato)
 
 1. **Consulta TraceQL com prova negativa usada no Tempo para isolar o deploy sem SAST:**
-   ```traceql
-   <<PREENCHA_AQUI>>
-   ```
+   ``` Ataque identificado: Simulação de um deploy de emergência que ignorou a etapa obrigatória security.sast_scan.
+
+   Evidência encontrada:
+
+   Trace ID: 79a3e903d7bf3a983c50a8dd49773161
+
+   Serviço: esteira-cicd
+
+   Mensagem: PONTO CEGO DETECTADO: etapa obrigatória security.sast_scan foi pulada antes de deploy.production (skip_gates=true).
+
+   Impacto: Um artefato poderia chegar à etapa de produção sem passar pela análise estática de segurança (SAST), comprometendo o controle de qualidade e segurança da esteira. ```
 
 2. **`trace_id` infrator localizado na execução do Ataque 2:**
-   <<PREENCHA_AQUI>>
+   # 79a3e903d7bf3a983c50a8dd49773161
 
 3. **Quais valores foram corrigidos em `observability/alert-rules.yml` e por que alertas de compliance usam `for: 0m`?**
-   <<PREENCHA_AQUI>>
+ # Foram corrigidos os valores de 'expr' e 'for' para detectar qualquer ocorrência de bypass na janela de cinco minutos, utilizando increase(cicd_gate_bypass_total[5m]) > 0 e for: 0m.
 
 ---
 
