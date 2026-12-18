@@ -61,10 +61,10 @@
 
 | Controle Técnico Implementado | Norma / Regulação Associada | Evidência Gerada na Sua Entrega |
 | :--- | :--- | :--- |
-| Mascaramento de CPF e chave de API no Collector | LGPD e PCI-DSS Req. 10 | <<PREENCHA_AQUI>> |
-| Detecção de pulo de etapa (`!~`) e alerta imediato (`for: 0m`) | Resolução CMN 4.893 e ISO/IEC 27001 | <<PREENCHA_AQUI>> |
-| Bloqueio automático de artefato sem SBOM em Rego v1 | Supply Chain / CMN 4.893 / ISO/IEC 27001 | <<PREENCHA_AQUI>> |
-| Consolidação em `dist/dossie_compliance.json` + `dist/MANIFEST.sha256` | Cadeia de Custódia e Auditoria Contínua | <<PREENCHA_AQUI>> |
+| Mascaramento de CPF e chave de API no Collector | LGPD e PCI-DSS Req. 10 | observability/otel-collector-config.yaml e captura do Loki demonstrando CPF e token mascarados, com trace_id preservado. |
+| Detecção de pulo de etapa (`!~`) e alerta imediato (`for: 0m`) | Resolução CMN 4.893 e ISO/IEC 27001 | TraceQL utilizado, trace ID 79a3e903d7bf3a983c50a8dd49773161, observability/alert-rules.yml e captura do Prometheus com alerta FIRING. |
+| Bloqueio automático de artefato sem SBOM em Rego v1 | Supply Chain / CMN 4.893 / ISO/IEC 27001 | politicas/sbom_policy.rego e captura da mensagem de bloqueio de compliance. |
+| Consolidação em `dist/dossie_compliance.json` + `dist/MANIFEST.sha256` | Cadeia de Custódia e Auditoria Contínua | Arquivos gerados em dist/, juntamente com resumo_entrega.txt e resultado aprovado do selfcheck.py. |
 
 ---
 
