@@ -50,10 +50,10 @@
 ## 3. Rodada 3 — O Artefato Sem Etiqueta de Origem (Supply Chain & SBOM)
 
 1. **Qual alteração foi aplicada em `politicas/sbom_policy.rego` e qual mensagem apareceu ao repetir o Ataque 3?**
-   <<PREENCHA_AQUI>>
+   # O campo 'require_sbom' teve seu valor alterado de 'false' para 'true' e a mensagem que apareceu foi: "BLOQUEIO DE COMPLIANCE: Artefato rejeitado por ausência de SBOM válido."
 
 2. **Por que exigir um SBOM ("tabela nutricional" do software) antes do deploy reduz riscos na cadeia de suprimentos?**
-   <<PREENCHA_AQUI>>
+   # Exigir um SBOM antes do deploy reduz os riscos na cadeia de suprimentos porque permite identificar todos os componentes, bibliotecas e dependências utilizados na aplicação, inclusive aqueles de terceiros
 
 ---
 
