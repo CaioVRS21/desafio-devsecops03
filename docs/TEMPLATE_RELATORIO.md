@@ -1,9 +1,9 @@
 # Relatório de Entrega — Missão Chapéu Preto vs. Chapéu Azul
 
 ## Identificação
-
+# Relatório de entrega do projeto final Caio Veras
 - **Nome completo:** <<PREENCHA_AQUI>>
-- **Trilha escolhida (marque com `x`):** `[ ]` Trilha 1 (Offline)  |  `[ ]` Trilha 2 (Docker Local)  |  `[ ]` Trilha 3 (Docker + CI)
+- **Trilha escolhida (marque com `x`):** `[X]` Trilha 1 (Offline)  |  `[ ]` Trilha 2 (Docker Local)  |  `[ ]` Trilha 3 (Docker + CI)
 - **Link da execução verde no GitHub Actions** *(preencher apenas na Trilha 3; nas Trilhas 1 e 2, mantenha `N/A`)*: N/A
 
 ---
@@ -11,16 +11,16 @@
 ## 1. Rodada 1 — O Vazamento Silencioso (Logs & Privacidade)
 
 1. **O que você observou no Loki ao executar o Ataque 1 antes da correção?**
-   <<PREENCHA_AQUI>>
+   # O CPF estava sendo exposto assim como o api_token fazendo com que dados sensíveis e perigosos fossem expostos a qualquer um que usasse o app
 
 2. **Qual alteração foi aplicada em `observability/otel-collector-config.yaml`?**
-   <<PREENCHA_AQUI>>
+ # No arquivo 'otel-collector-config.yaml' na sessão de logs, foi adicionado nos valores da chave 'processors' o valor 'transform/scrub_pii'
 
 3. **Após a correção, o `trace_id` e o canal de auditoria (`channel="audit"`) permaneceram preservados?**
-   <<PREENCHA_AQUI>>
+   # Sim! o trace_id foi preservado e o canal de auditória foi preservado
 
 4. **Qual risco regulatório (LGPD / PCI-DSS Req. 10) essa correção evitou?**
-   <<PREENCHA_AQUI>>
+   # O risco quebrava os pilares de segurança e prevenção, como o CPF ficava exposto a qualquer um que quisesse usa-lo para fins maliciosos e até mesmo usar de porta de acesso a dados ainda mais sensíveis. Quebrava a prevenção também justamente pelo app não ter uma forma preventiva de proteção de dados, sendo implantada uma medida de proteção em resposta ao problema ao invés da prevenção do mesmo (levando em consideração que a Rodada 1 simula justamente um ataque).
 
 ---
 
